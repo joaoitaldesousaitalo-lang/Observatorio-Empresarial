@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: observatorio-empresarial-jucepi
+    runtime: python
+    plan: free
+    autoDeployTrigger: off
+    buildCommand: python -m pip install -r requirements.txt && python -m pip check
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --timeout 120 'render_demo:criar()'
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.12"
+      - key: JUCEPI_AMBIENTE
+        value: render
+      - key: JUCEPI_SECRET_KEY
+        generateValue: true
+      - key: JUCEPI_DEMO_USUARIO
+        sync: false
+      - key: JUCEPI_DEMO_SENHA
+        sync: false
